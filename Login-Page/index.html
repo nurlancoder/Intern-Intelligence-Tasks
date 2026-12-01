@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Accessible, responsive sign up and log in page with live validation.">
+  <meta name="theme-color" content="#4f46e5">
+  <title>Sign Up / Log In</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="auth" aria-labelledby="title">
+    <div class="tabs" role="tablist" aria-label="Authentication">
+      <button class="tab is-active" role="tab" id="tab-signup" aria-controls="panel-signup" aria-selected="true" data-target="signup">Sign up</button>
+      <button class="tab" role="tab" id="tab-login" aria-controls="panel-login" aria-selected="false" tabindex="-1" data-target="login">Log in</button>
+    </div>
+
+    <section id="panel-signup" class="panel" role="tabpanel" aria-labelledby="tab-signup">
+      <h1 id="title">Create your account</h1>
+      <p class="lead">Takes less than a minute.</p>
+      <form id="signupForm" novalidate>
+        <div class="field"><label for="su-name">Username</label>
+          <input id="su-name" name="username" type="text" autocomplete="username" minlength="3" placeholder="e.g. nurlan" required>
+          <small class="error" id="su-name-err" role="alert"></small></div>
+        <div class="field"><label for="su-email">Email</label>
+          <input id="su-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <small class="error" id="su-email-err" role="alert"></small></div>
+        <div class="field"><label for="su-pass">Password</label>
+          <div class="pw"><input id="su-pass" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required>
+            <button type="button" class="toggle" aria-label="Show password" aria-pressed="false">Show</button></div>
+          <div class="meter" aria-hidden="true"><span id="meterBar"></span></div>
+          <small class="hint" id="meterText">Use 8+ characters with letters and numbers.</small>
+          <small class="error" id="su-pass-err" role="alert"></small></div>
+        <button class="btn" type="submit">Create account</button>
+      </form>
+      <p class="switch">Already registered? <button class="link" type="button" data-target="login">Log in</button></p>
+    </section>
+
+    <section id="panel-login" class="panel" role="tabpanel" aria-labelledby="tab-login" hidden>
+      <h1>Welcome back</h1>
+      <p class="lead">Log in to continue.</p>
+      <form id="loginForm" novalidate>
+        <div class="field"><label for="li-email">Email</label>
+          <input id="li-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <small class="error" id="li-email-err" role="alert"></small></div>
+        <div class="field"><label for="li-pass">Password</label>
+          <div class="pw"><input id="li-pass" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+            <button type="button" class="toggle" aria-label="Show password" aria-pressed="false">Show</button></div>
+          <small class="error" id="li-pass-err" role="alert"></small></div>
+        <button class="btn" type="submit">Log in</button>
+      </form>
+      <p class="switch">New here? <button class="link" type="button" data-target="signup">Create an account</button></p>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>
